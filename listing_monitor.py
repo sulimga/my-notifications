@@ -351,6 +351,17 @@ def check_once() -> list[dict]:
 
         current_rate = info["form"]["rate"]
 
+        # ТИМЧАСОВА ДІАГНОСТИКА (видалити після з'ясування причини)
+        log.info(
+            "DEBUG %s: список rate=%r dailyCost=%r representability=%r | pickup form.rate=%r representabilityRate=%r",
+            offer_id, offer.get("rate"), offer.get("dailyCost"),
+            offer.get("representability"), current_rate, info.get("representabilityRate"),
+        )
+        if not globals().get("_DEBUG_DUMPED"):
+            globals()["_DEBUG_DUMPED"] = True
+            log.info("DEBUG сира відповідь pickup-item %s: %s", offer_id,
+                     json.dumps(info, ensure_ascii=False)[:3500])
+
         # Авторитетна перевірка: поле "rate" у списку (яким ми фільтрували
         # вище) інколи буває застарілим/іншим за реальну ставку з
         # pickup-item. Якщо тут виявляється, що насправді 0 — користувач
